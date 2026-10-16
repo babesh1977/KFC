@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -173,7 +173,7 @@ export type Database = {
           active?: boolean
           code: string
           created_at?: string
-          discount_percent: number
+          discount_percent?: number
           expires_at?: string | null
           id?: string
         }
@@ -221,7 +221,15 @@ export type Database = {
           speed_kmh?: number | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "driver_positions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       order_items: {
         Row: {
@@ -243,8 +251,8 @@ export type Database = {
           product_id?: string | null
           product_name_ar: string
           product_name_en: string
-          quantity: number
-          unit_price: number
+          quantity?: number
+          unit_price?: number
         }
         Update: {
           created_at?: string
@@ -298,7 +306,7 @@ export type Database = {
           order_number?: string | null
           photo_urls?: string[]
           published?: boolean
-          rating: number
+          rating?: number
           visitor_session_id?: string | null
         }
         Update: {
@@ -314,7 +322,15 @@ export type Database = {
           rating?: number
           visitor_session_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "order_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       orders: {
         Row: {
@@ -362,13 +378,13 @@ export type Database = {
           location_lat?: number | null
           location_lng?: number | null
           notes?: string | null
-          order_number: string
-          payment_method: string
+          order_number?: string
+          payment_method?: string
           prep_fees?: number
           status?: string
           street?: string | null
-          subtotal: number
-          total: number
+          subtotal?: number
+          total?: number
           updated_at?: string
         }
         Update: {
@@ -423,7 +439,7 @@ export type Database = {
           metadata?: Json | null
           payment_method?: string
           status?: string
-          step: string
+          step?: string
           total?: number | null
           updated_at?: string
         }
@@ -513,7 +529,7 @@ export type Database = {
           name_en: string
           old_price?: number | null
           origin?: string | null
-          price: number
+          price?: number
           sort_order?: number
           stock_quantity?: number
           updated_at?: string
@@ -566,7 +582,7 @@ export type Database = {
           customer_name: string
           id?: string
           product_id: string
-          rating: number
+          rating?: number
         }
         Update: {
           comment?: string | null
@@ -620,7 +636,15 @@ export type Database = {
           product_id?: string
           visitor_session_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "stock_alerts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       subscription_plans: {
         Row: {
@@ -642,12 +666,12 @@ export type Database = {
         }
         Insert: {
           active?: boolean
-          base_price: number
+          base_price?: number
           created_at?: string
           description_ar?: string | null
           description_en?: string | null
           discount_percent?: number
-          frequency: string
+          frequency?: string
           id?: string
           image_url?: string | null
           items?: Json
@@ -702,7 +726,7 @@ export type Database = {
           customer_phone: string
           deliveries_count?: number
           id?: string
-          next_delivery_date: string
+          next_delivery_date?: string
           notes?: string | null
           plan_id: string
           status?: string
