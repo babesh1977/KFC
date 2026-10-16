@@ -14,7 +14,751 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      categories: {
+        Row: {
+          created_at: string
+          icon: string | null
+          id: string
+          image_url: string | null
+          name_ar: string
+          name_en: string
+          parent_id: string | null
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          name_ar: string
+          name_en: string
+          parent_id?: string | null
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          name_ar?: string
+          name_en?: string
+          parent_id?: string | null
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          is_read: boolean
+          message: string
+          name: string
+          phone: string | null
+          subject: string | null
+          visitor_session_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          is_read?: boolean
+          message: string
+          name: string
+          phone?: string | null
+          subject?: string | null
+          visitor_session_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          is_read?: boolean
+          message?: string
+          name?: string
+          phone?: string | null
+          subject?: string | null
+          visitor_session_id?: string | null
+        }
+        Relationships: []
+      }
+      corporate_orders: {
+        Row: {
+          address: string | null
+          area: string | null
+          company_name: string | null
+          contact_email: string | null
+          contact_name: string
+          contact_phone: string
+          created_at: string
+          delivery_date: string
+          delivery_time: string
+          estimated_total: number
+          event_type: string
+          id: string
+          items: Json
+          notes: string | null
+          package_id: string | null
+          people_count: number
+          status: string
+          updated_at: string
+          visitor_session_id: string | null
+        }
+        Insert: {
+          address?: string | null
+          area?: string | null
+          company_name?: string | null
+          contact_email?: string | null
+          contact_name: string
+          contact_phone: string
+          created_at?: string
+          delivery_date: string
+          delivery_time: string
+          estimated_total?: number
+          event_type?: string
+          id?: string
+          items?: Json
+          notes?: string | null
+          package_id?: string | null
+          people_count?: number
+          status?: string
+          updated_at?: string
+          visitor_session_id?: string | null
+        }
+        Update: {
+          address?: string | null
+          area?: string | null
+          company_name?: string | null
+          contact_email?: string | null
+          contact_name?: string
+          contact_phone?: string
+          created_at?: string
+          delivery_date?: string
+          delivery_time?: string
+          estimated_total?: number
+          event_type?: string
+          id?: string
+          items?: Json
+          notes?: string | null
+          package_id?: string | null
+          people_count?: number
+          status?: string
+          updated_at?: string
+          visitor_session_id?: string | null
+        }
+        Relationships: []
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          discount_percent: number
+          expires_at: string | null
+          id: string
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          discount_percent?: number
+          expires_at?: string | null
+          id?: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          discount_percent?: number
+          expires_at?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      driver_positions: {
+        Row: {
+          driver_name: string | null
+          driver_phone: string | null
+          heading: number | null
+          id: string
+          lat: number
+          lng: number
+          order_id: string
+          speed_kmh: number | null
+          updated_at: string
+        }
+        Insert: {
+          driver_name?: string | null
+          driver_phone?: string | null
+          heading?: number | null
+          id?: string
+          lat: number
+          lng: number
+          order_id: string
+          speed_kmh?: number | null
+          updated_at?: string
+        }
+        Update: {
+          driver_name?: string | null
+          driver_phone?: string | null
+          heading?: number | null
+          id?: string
+          lat?: number
+          lng?: number
+          order_id?: string
+          speed_kmh?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_positions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          preparations: string[] | null
+          product_id: string | null
+          product_name_ar: string
+          product_name_en: string
+          quantity: number
+          unit_price: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          preparations?: string[] | null
+          product_id?: string | null
+          product_name_ar: string
+          product_name_en: string
+          quantity?: number
+          unit_price?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          preparations?: string[] | null
+          product_id?: string | null
+          product_name_ar?: string
+          product_name_en?: string
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          customer_name: string
+          customer_phone: string | null
+          id: string
+          order_id: string | null
+          order_number: string | null
+          photo_urls: string[]
+          published: boolean
+          rating: number
+          visitor_session_id: string | null
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          customer_name: string
+          customer_phone?: string | null
+          id?: string
+          order_id?: string | null
+          order_number?: string | null
+          photo_urls?: string[]
+          published?: boolean
+          rating?: number
+          visitor_session_id?: string | null
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string | null
+          id?: string
+          order_id?: string | null
+          order_number?: string | null
+          photo_urls?: string[]
+          published?: boolean
+          rating?: number
+          visitor_session_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          apartment: string | null
+          area: string
+          block: string | null
+          building: string | null
+          coupon_code: string | null
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          delivery_date: string | null
+          delivery_window: string | null
+          discount: number
+          floor: string | null
+          id: string
+          location_label: string | null
+          location_lat: number | null
+          location_lng: number | null
+          notes: string | null
+          order_number: string
+          payment_method: string
+          prep_fees: number
+          status: string
+          street: string | null
+          subtotal: number
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          apartment?: string | null
+          area: string
+          block?: string | null
+          building?: string | null
+          coupon_code?: string | null
+          created_at?: string
+          customer_name: string
+          customer_phone: string
+          delivery_date?: string | null
+          delivery_window?: string | null
+          discount?: number
+          floor?: string | null
+          id?: string
+          location_label?: string | null
+          location_lat?: number | null
+          location_lng?: number | null
+          notes?: string | null
+          order_number?: string
+          payment_method?: string
+          prep_fees?: number
+          status?: string
+          street?: string | null
+          subtotal?: number
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          apartment?: string | null
+          area?: string
+          block?: string | null
+          building?: string | null
+          coupon_code?: string | null
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string
+          delivery_date?: string | null
+          delivery_window?: string | null
+          discount?: number
+          floor?: string | null
+          id?: string
+          location_label?: string | null
+          location_lat?: number | null
+          location_lng?: number | null
+          notes?: string | null
+          order_number?: string
+          payment_method?: string
+          prep_fees?: number
+          status?: string
+          street?: string | null
+          subtotal?: number
+          total?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_sessions: {
+        Row: {
+          card_last4: string | null
+          created_at: string
+          customer_name: string | null
+          customer_phone: string | null
+          id: string
+          metadata: Json | null
+          payment_method: string
+          status: string
+          step: string
+          total: number | null
+          updated_at: string
+        }
+        Insert: {
+          card_last4?: string | null
+          created_at?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          id?: string
+          metadata?: Json | null
+          payment_method?: string
+          status?: string
+          step?: string
+          total?: number | null
+          updated_at?: string
+        }
+        Update: {
+          card_last4?: string | null
+          created_at?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          id?: string
+          metadata?: Json | null
+          payment_method?: string
+          status?: string
+          step?: string
+          total?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_images: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string
+          product_id: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url: string
+          product_id: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string
+          product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          badge: string | null
+          category_id: string | null
+          created_at: string
+          description_ar: string | null
+          description_en: string | null
+          featured: boolean
+          id: string
+          image_url: string | null
+          in_stock: boolean
+          is_ai_generated_image: boolean
+          low_stock_threshold: number
+          name_ar: string
+          name_en: string
+          old_price: number | null
+          origin: string | null
+          price: number
+          sort_order: number
+          stock_quantity: number
+          updated_at: string
+          weight: string | null
+        }
+        Insert: {
+          badge?: string | null
+          category_id?: string | null
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          in_stock?: boolean
+          is_ai_generated_image?: boolean
+          low_stock_threshold?: number
+          name_ar: string
+          name_en: string
+          old_price?: number | null
+          origin?: string | null
+          price?: number
+          sort_order?: number
+          stock_quantity?: number
+          updated_at?: string
+          weight?: string | null
+        }
+        Update: {
+          badge?: string | null
+          category_id?: string | null
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          in_stock?: boolean
+          is_ai_generated_image?: boolean
+          low_stock_threshold?: number
+          name_ar?: string
+          name_en?: string
+          old_price?: number | null
+          origin?: string | null
+          price?: number
+          sort_order?: number
+          stock_quantity?: number
+          updated_at?: string
+          weight?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          customer_name: string
+          id: string
+          product_id: string
+          rating: number
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          customer_name: string
+          id?: string
+          product_id: string
+          rating?: number
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          customer_name?: string
+          id?: string
+          product_id?: string
+          rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_alerts: {
+        Row: {
+          contact: string
+          contact_type: string
+          created_at: string
+          id: string
+          lang: string
+          notified: boolean
+          notified_at: string | null
+          product_id: string
+          visitor_session_id: string | null
+        }
+        Insert: {
+          contact: string
+          contact_type?: string
+          created_at?: string
+          id?: string
+          lang?: string
+          notified?: boolean
+          notified_at?: string | null
+          product_id: string
+          visitor_session_id?: string | null
+        }
+        Update: {
+          contact?: string
+          contact_type?: string
+          created_at?: string
+          id?: string
+          lang?: string
+          notified?: boolean
+          notified_at?: string | null
+          product_id?: string
+          visitor_session_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_alerts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_plans: {
+        Row: {
+          active: boolean
+          base_price: number
+          created_at: string
+          description_ar: string | null
+          description_en: string | null
+          discount_percent: number
+          frequency: string
+          id: string
+          image_url: string | null
+          items: Json
+          name_ar: string
+          name_en: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          base_price?: number
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          discount_percent?: number
+          frequency?: string
+          id?: string
+          image_url?: string | null
+          items?: Json
+          name_ar: string
+          name_en: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          base_price?: number
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          discount_percent?: number
+          frequency?: string
+          id?: string
+          image_url?: string | null
+          items?: Json
+          name_ar?: string
+          name_en?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          area: string
+          block: string | null
+          building: string | null
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          deliveries_count: number
+          id: string
+          next_delivery_date: string
+          notes: string | null
+          plan_id: string
+          status: string
+          street: string | null
+          updated_at: string
+        }
+        Insert: {
+          area: string
+          block?: string | null
+          building?: string | null
+          created_at?: string
+          customer_name: string
+          customer_phone: string
+          deliveries_count?: number
+          id?: string
+          next_delivery_date?: string
+          notes?: string | null
+          plan_id: string
+          status?: string
+          street?: string | null
+          updated_at?: string
+        }
+        Update: {
+          area?: string
+          block?: string | null
+          building?: string | null
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string
+          deliveries_count?: number
+          id?: string
+          next_delivery_date?: string
+          notes?: string | null
+          plan_id?: string
+          status?: string
+          street?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
