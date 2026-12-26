@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: kfc
+    runtime: static
+    branch: main
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        value: https://pbttqbfcqmhkvsolnmab.supabase.co
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        value: sb_publishable_ZKua9Jhlfr1rKLpgDZbzDQ_PXT0nvD1
+      - key: VITE_SUPABASE_PROJECT_ID
+        value: pbttqbfcqmhkvsolnmab
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
